@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Ultra-Romantic Moving Gradient Background */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff0844, #ffb199, #ff4b6b, #c2185b);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Frosted Card Effect */
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-size: 3em;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+
+        /* Pages */
+        .page { display: none; animation: fadeIn 1s ease-in-out; }
+        .active-page { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Quiz Styles */
+        .question-box { display: none; }
+        .active-question { display: block; }
+        
+        label {
+            display: block;
+            font-size: 1.3em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 70%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            color: #c2185b;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            background: #fff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Mic Button Styles */
+        .mic-btn {
+            background-color: #fff;
+            color: #ff0844;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mic-btn:hover { background-color: #ffe6eb; transform: scale(1.1); }
+        .mic-btn.recording { animation: pulseMic 1s infinite; background-color: #ff0844; color: white; }
+
+        @keyframes pulseMic {
+            0% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 8, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0); }
+        }
+
+        .next-btn {
+            background-color: #fff;
+            color: #c2185b;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 10px;
+        }
+
+        .next-btn:hover { background-color: #ffe6eb; transform: translateY(-3px); }
+
+        .error-msg {
+            color: #fff;
+            background: rgba(216, 27, 96, 0.8);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            display: none;
+            display: inline-block;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* Memory Puzzle Game Styles */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 480px; 
+            margin: 0 auto 20px auto;
+        }
+
+        .memory-card {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .memory-card.flip {
+            transform: rotateY(180deg);
+        }
+
+        .front-face, .back-face {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            border-radius: 12px;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .front-face {
+            background: #fff;
+            transform: rotateY(180deg);
+            overflow: hidden;
+        }
+
+        .front-face img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .back-face {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            color: #fff;
+        }
+
+        #puzzle-next-btn {
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        /* Lyrics / Poem Styles */
+        .text-container {
+            max-height: 350px;
+            overflow-y: auto;
+            text-align: center;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #fff;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            white-space: pre-wrap;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .poem-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            line-height: 2;
+        }
+
+        .text-container::-webkit-scrollbar { width: 6px; }
+        .text-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.5); border-radius: 10px; }
+
+        /* Video Styles */
+        video {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            outline: none;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        #final-message {
+            display: none;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2em;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-top: 20px;
+            animation: popIn 1s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 25px;
+            animation: floatUp 5s ease-in infinite;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) translateX(0) scale(0.5); opacity: 0.8; }
+            50% { transform: translateY(50vh) translateX(20px) scale(1.2); opacity: 0.5; }
+            100% { transform: translateY(-10vh) translateX(-20px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Files -->
+    <audio id="poem-audio" src="poem 1.m4a" preload="auto"></audio>
+    <audio id="bg-music" src="Tere Bin  Without You  Arijit  Ed Sheeran (Official Duet)[music+vocals].mp3" preload="auto"></audio>
+
+    <div id="hearts-bg"></div>
+
+    <div class="container">
+        
+        <!-- PAGE 1: Voice Quiz -->
+        <div id="page-1" class="page active-page">
+            <h1>Our Little Journey ❤️</h1>
+            <p style="font-size: 0.9em; margin-bottom: 20px;">(Tap the microphone and speak your answer, or type it!)</p>
+            
+            <div id="q1" class="question-box active-question">
+                <label>In which bus did we first meet?</label>
+                <div class="input-group">
+                    <input type="text" id="ans1" placeholder="Say or type here...">
+                    <button class="mic-btn" id="mic1" onclick="startVoice('ans1', 'mic1')" title="Tap to Speak">🎤</button>
+                </div>
+                <div class="error-msg" id="err1">Oops! Think a little harder... 💖</div>
+                <br><button class="next-btn" onclick="checkQ1()">Next</button>
+            </div>
+
+            <div id="q2" class="question-box">
+                <label>What is our anniversary date?</label>
+                <div class="input-group">
+                    <input type="text" id="ans2" placeholder="e.g. 10th December">
+                    <button class="mic-btn" id="mic2" onclick="startVoice('ans2', 'mic2')" title="Tap to Speak">🎤</button>
+                </div>
+                <div class="error-msg" id="err2">Not quite right, my love! ❤️</div>
+                <br><button class="next-btn" onclick="checkQ2()">Next</button>
+            </div>
+
+            <div id="q3" class="question-box">
+                <label>What is the recent nickname you gave me?</label>
+                <div class="input-group">
+                    <input type="text" id="ans3" placeholder="Say or type here...">
+                    <button class="mic-btn" id="mic3" onclick="startVoice('ans3', 'mic3')" title="Tap to Speak">🎤</button>
+                </div>
+                <div class="error-msg" id="err3">Try again! (Hint: It's very cute) 🥺</div>
+                <br><button class="next-btn" onclick="checkQ3()">Finish</button>
+            </div>
+        </div>
+
+        <!-- PAGE 1.5: Photo Memory Puzzle -->
+        <div id="page-puzzle" class="page">
+            <h1>Match Our Memories 📸</h1>
+            <p style="font-size: 1em; margin-bottom: 15px;">Match the pairs to unlock the next page!</p>
+            
+            <div class="memory-game" id="memory-game">
+                <!-- Cards injected by JavaScript -->
+            </div>
+
+            <button id="puzzle-next-btn" class="next-btn" onclick="goToPoem()">See What's Next ❤️</button>
+        </div>
+
+        <!-- PAGE 1.75: Marathi Poem -->
+        <div id="page-poem" class="page">
+            <h1>फक्त तुझ्यासाठी... ❤️</h1>
+            <div class="text-container poem-text">
+तुझ्या गोड हसण्याने होते माझी सकाळ,
+तुझ्याविना प्रत्येक क्षण वाटतो ओढाताळ.
+
+तुझ्या एका साथीने सुगंधित झाले माझे जगणे,
+खूप नशिबाचे आहे माझे तुला बायको म्हणून मिळवणे.
+
+घराचे घरपण आहेस तू, माझ्या मनाची राणी,
+तुझ्या प्रेमळ स्पर्शाने सुखावते ही जिंदगाणी.
+
+कधी रुसणे, कधी हसणे, असेच आपले नाते असावे,
+आयुष्याच्या प्रत्येक वळणावर फक्त तू आणि मीच असावे.
+
+तू सोबत असली की प्रत्येक सुख पुरे वाटते,
+तुझ्या डोळ्यांत मला माझे संपूर्ण जग दिसते.
+
+सात जन्माची सोबत तुझी अशीच लाभू दे मला,
+मनापासून सांगतो बायको, खूप खूप प्रेम आहे माझे तुझ्यावर!
+            </div>
+            <button class="next-btn" onclick="goToSong()">Listen to Our Song 🎶</button>
+        </div>
+
+        <!-- PAGE 2: Song & Lyrics -->
+        <div id="page-2" class="page">
+            <h1>Our Song 🎶</h1>
+            <div class="text-container">
+[Intro]
+Oh...
+Oh...
+
+[Verse 1]
+I try to write but the words don't stay
+Pages empty, heart in dismay
+Your voice smiles, your scent is gone
+But in my dreams you still hold on
+
+[Vocalization]
+Ah...
+
+[Verse 2]
+Tu jo nahi to saansein bhi adhoori hai,
+Tere bina ye raatein bhi suni hai,
+Yaadon mein teri har pal kho jata hoon,
+Tere khwabon mein har shaam so jata hoon.
+
+[Pre-Chorus]
+I whisper your name to the stars above
+Chand se keh doon tera paigham laye wo
+
+[Chorus]
+Without you... tere bin
+Time just stops and I cave in
+No goodbye, no final call
+But I'm still yours through it all
+
+[Vocalization]
+Oh...
+
+[Bridge]
+I know we'll meet again
+Maybe not now, maybe then
+Till the winds bring you home
+I'll sing your name alone
+
+[Chorus]
+Without you... tere bin
+Every melody feels still
+Hearts apart but love won't fall
+But I'm still yours through it all
+But I'm still yours through it all
+            </div>
+            <button class="next-btn" onclick="goToVideo()">I have one more surprise...</button>
+        </div>
+
+        <!-- PAGE 3: Video & Message -->
+        <div id="page-3" class="page">
+            <h1>For You ❤️</h1>
+            <video id="surprise-video" src="1000169879.mp4" controls></video>
+            
+            <div id="final-message">
+                I love you so so so so so much my dear bayko ❤️❤️❤️❤️ ❤️❤️❤️❤️❤️✨😘😘😘😘❤️❤️❤️✨✨✨✨✨❤️💋💋❤️❤️✨😘😘😘 seri baccha❤️❤️💋❤️👀❤️❤️❤️<br>
+                Laala chi laali❤️👀👀💋💋😘💋👀👀
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Floating Hearts Animation
+        function createHearts() {
+            const container = document.getElementById('hearts-bg');
+            for(let i = 0; i < 20; i++) {
+                let heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // Voice Recognition Logic
+        function startVoice(inputId, micId) {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert("Your browser doesn't support voice recognition. Please type the answer!");
+                return;
+            }
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-IN'; 
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+            const micBtn = document.getElementById(micId);
+
+            recognition.onstart = function() { micBtn.classList.add('recording'); };
+            recognition.onresult = function(event) {
+                document.getElementById(inputId).value = event.results[0][0].transcript;
+            };
+            recognition.onerror = function() { alert("Couldn't hear clearly. Please try speaking again or type your answer! ❤️"); };
+            recognition.onend = function() { micBtn.classList.remove('recording'); };
+            recognition.start();
+        }
+
+        // Quiz Logic
+        function cleanString(str) { return str.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+        function showError(errId) {
+            const err = document.getElementById(errId);
+            err.style.display = 'inline-block';
+            setTimeout(() => { err.style.opacity = '1'; }, 10);
+        }
+        function hideError(errId) {
+            const err = document.getElementById(errId);
+            err.style.opacity = '0';
+            setTimeout(() => { err.style.display = 'none'; }, 300);
+        }
+
+        function checkQ1() {
+            let ans = cleanString(document.getElementById('ans1').value);
+            if (ans.includes('giroba') || ans.includes('geroba') || ans.includes('jiroba')) {
+                hideError('err1');
+                document.getElementById('q1').classList.remove('active-question');
+                document.getElementById('q2').classList.add('active-question');
+            } else { showError('err1'); }
+        }
+
+        function checkQ2() {
+            let ans = cleanString(document.getElementById('ans2').value);
+            if (ans.includes('10thdec') || ans.includes('10dec') || ans.includes('tenthdec')) {
+                hideError('err2');
+                document.getElementById('q2').classList.remove('active-question');
+                document.getElementById('q3').classList.add('active-question');
+            } else { showError('err2'); }
+        }
+
+        function checkQ3() {
+            let ans = cleanString(document.getElementById('ans3').value);
+            if (ans.includes('chululuboka') || ans.includes('chuluboka') || ans.includes('tululuboka') || ans.includes('chululuboca')) {
+                document.getElementById('page-1').classList.remove('active-page');
+                document.getElementById('page-puzzle').classList.add('active-page');
+                initPuzzle();
+            } else { showError('err3'); }
+        }
+
+        // Photo Memory Puzzle Logic using 1 to 7 photos
+        const photos = [
+            '1.png', '1.png',
+            '2.png', '2.png',
+            '3.png', '3.png',
+            '4.png', '4.png',
+            '5.jpg', '5.jpg',
+            '6.jpg', '6.jpg',
+            '7.jpg', '7.jpg'
+        ];
+        
+        let hasFlippedCard = false;
+        let lockBoard = false;
+        let firstCard, secondCard;
+        let matchedCount = 0;
+
+        function initPuzzle() {
+            const gameBoard = document.getElementById('memory-game');
+            gameBoard.innerHTML = '';
+            let shuffledPhotos = photos.sort(() => 0.5 - Math.random());
+            
+            shuffledPhotos.forEach(photoSrc => {
+                const card = document.createElement('div');
+                card.classList.add('memory-card');
+                card.dataset.photo = photoSrc; 
+                card.innerHTML = `
+                    <div class="front-face">
+                        <img src="${photoSrc}" alt="Memory">
+                    </div>
+                    <div class="back-face">❤️</div>
+                `;
+                card.addEventListener('click', flipCard);
+                gameBoard.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === firstCard) return;
+
+            this.classList.add('flip');
+
+            if (!hasFlippedCard) {
+                hasFlippedCard = true;
+                firstCard = this;
+                return;
+            }
+            secondCard = this;
+            checkForMatch();
+        }
+
+        function checkForMatch() {
+            let isMatch = firstCard.dataset.photo === secondCard.dataset.photo;
+            isMatch ? disableCards() : unflipCards();
+        }
+
+        function disableCards() {
+            firstCard.removeEventListener('click', flipCard);
+            secondCard.removeEventListener('click', flipCard);
+            resetBoard();
+            matchedCount += 2;
+            if (matchedCount === photos.length) {
+                setTimeout(() => {
+                    document.getElementById('puzzle-next-btn').style.display = 'inline-block';
+                }, 500);
+            }
+       
